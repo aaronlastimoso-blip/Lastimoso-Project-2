@@ -823,44 +823,251 @@ section {
   background: var(--kcc-navy);
 }
 
+#programs {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(212, 175, 55, 0.055), transparent 34%),
+    linear-gradient(150deg, #101c32 0%, #0c1729 65%, #0a1322 100%);
+}
+
+.programs-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 42px;
+}
+
+.programs-heading .section-heading {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.programs-heading > p {
+  max-width: 430px;
+  margin: 0 0 5px;
+  color: var(--kcc-muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
 .program-showcase {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
 }
 
 .program-card {
   position: relative;
-  height: 100%;
-  padding: 30px;
+  display: flex;
+  min-width: 0;
+  min-height: 370px;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 30px);
   overflow: hidden;
-  background: var(--kcc-card);
-  border: 1px solid var(--kcc-border);
-  border-radius: 12px;
-  transition: all 0.3s ease;
+  border: 1px solid rgba(234, 220, 177, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(23, 42, 70, 0.94), rgba(13, 25, 44, 0.96));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 320ms ease;
 }
 
-.program-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--kcc-gold);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+.program-card::before {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  left: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+  content: "";
+}
+
+.program-card-featured {
+  border-color: rgba(212, 175, 55, 0.32);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(212, 175, 55, 0.12), transparent 48%),
+    linear-gradient(145deg, rgba(23, 42, 70, 0.98), rgba(13, 25, 44, 0.98));
+}
+
+.program-card-inquiry {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(212, 175, 55, 0.09), transparent 50%),
+    linear-gradient(145deg, rgba(18, 33, 58, 0.82), rgba(10, 20, 36, 0.98));
+}
+
+.program-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.program-number {
+  color: var(--kcc-muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.program-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--kcc-gold-light);
+  font-size: 1.25rem;
+}
+
+.program-card-content {
+  flex: 1;
+  padding: 30px 0 26px;
+}
+
+.program-label {
+  display: inline-flex;
+  margin-bottom: 13px;
+  color: var(--kcc-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .program-card h3 {
-  color: var(--kcc-gold);
-  font-size: 22px;
-}
-.program-card p {
-  color: var(--kcc-muted);
+  margin: 0 0 14px;
+  color: var(--kcc-cream);
+  font-family: var(--heading-font);
+  font-size: clamp(1.35rem, 2vw, 1.72rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
 }
 
-.program-card a {
+.program-card h3 span {
+  display: block;
+  color: var(--kcc-gold-light);
+}
+
+.program-card p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--kcc-muted);
+  font-size: 0.91rem;
+  line-height: 1.75;
+}
+
+.program-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(234, 220, 177, 0.1);
+}
+
+.program-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 15px;
+  color: var(--kcc-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.program-status i {
   color: var(--kcc-gold);
-  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.program-card-bottom > a {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  margin: 0;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 13px;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--kcc-gold-light);
+  font-size: 1rem;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.program-card-bottom > a:hover,
+.program-card-bottom > a:focus-visible {
+  transform: translate(2px, -2px);
+  border-color: var(--kcc-gold);
+  background: var(--kcc-gold);
+  color: var(--kcc-midnight);
+}
+
+.program-card-bottom > a:focus-visible,
+.programs-contact-link:focus-visible {
+  outline: 2px solid var(--kcc-gold-light);
+  outline-offset: 3px;
+}
+
+.programs-footer {
+  border-color: rgba(234, 220, 177, 0.12);
+  border-radius: 15px;
+  background: rgba(8, 13, 24, 0.42);
+}
+
+.programs-footer > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.programs-footer > div > i {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--kcc-gold);
+  font-size: 1.1rem;
+}
+
+.programs-footer p {
+  max-width: 660px;
+  color: var(--kcc-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.programs-contact-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  color: var(--kcc-gold-light);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.programs-contact-link:hover {
+  color: var(--kcc-cream);
 }
 /* =========================================================
    SECTION HEADINGS
@@ -1377,6 +1584,25 @@ section {
     grid-template-columns: 1fr;
   }
 
+  .programs-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .programs-heading > p {
+    max-width: 620px;
+  }
+
+  .program-card {
+    min-height: 0;
+  }
+
+  .program-card-content {
+    padding: 24px 0 22px;
+  }
+
   .campus-gallery {
     grid-template-rows: auto;
   }
@@ -1505,6 +1731,15 @@ section {
 
   .about-points h3 {
     margin-bottom: 3px;
+  }
+
+  .program-card {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .program-card-bottom {
+    align-items: flex-end;
   }
 
   .section-title h2 {

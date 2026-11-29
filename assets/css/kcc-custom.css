@@ -63,11 +63,11 @@
   --kcc-shadow-gold: 0 10px 24px rgba(212, 175, 55, 0.16);
   --kcc-shadow-gold-hover: 0 14px 28px rgba(212, 175, 55, 0.23);
 
-  --kcc-transition-control: 180ms ease;
+  --kcc-transition-control: 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
   --kcc-transition-card:
-    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    border-color 320ms ease,
-    box-shadow 320ms ease;
+    transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
   --kcc-font-body: "DM Sans", sans-serif;
   --kcc-font-display: "Playfair Display", Georgia, serif;
 
@@ -102,6 +102,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
@@ -213,6 +214,15 @@ section {
   color: var(--kcc-gold-light);
 }
 
+.btn:active,
+.btn-get-started:active,
+.btn-getstarted:active,
+.kcc-button:active,
+#contact .email-form button[type="submit"]:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
 .value-card,
 .program-card,
 .campus-photo,
@@ -265,6 +275,10 @@ section {
   border-bottom: 1px solid var(--kcc-border);
   box-shadow: var(--kcc-shadow-header);
   backdrop-filter: blur(16px);
+  transition:
+    background-color var(--kcc-transition-control),
+    border-color var(--kcc-transition-control),
+    box-shadow var(--kcc-transition-control);
 }
 
 .header > .container-xl {
@@ -281,6 +295,9 @@ section {
   border-radius: 50%;
   background: var(--kcc-gold-wash);
   object-fit: contain;
+  transition:
+    border-color var(--kcc-transition-control),
+    background-color var(--kcc-transition-control);
 }
 
 .header .logo {
@@ -451,6 +468,9 @@ section {
     border-radius: var(--kcc-radius-control);
     color: var(--kcc-cream);
     font-size: 0.98rem;
+    transition:
+      background-color var(--kcc-transition-control),
+      color var(--kcc-transition-control);
   }
 
   .mobile-nav-active .navmenu > ul > li > a::after {
@@ -611,6 +631,7 @@ section {
   border-radius: var(--kcc-radius-visual);
   background: linear-gradient(145deg, rgba(228, 196, 94, 0.16), rgba(23, 42, 70, 0.75) 45%, rgba(8, 13, 24, 0.9));
   box-shadow: var(--kcc-shadow-raised);
+  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .kcc-hero-artwork::before {
@@ -819,12 +840,6 @@ section {
   font-size: 0.82rem;
   line-height: 1.55;
   margin-bottom: 0;
-}
-
-.about-points > li:hover {
-  transform: translateY(-3px);
-  border-color: rgba(228, 196, 94, 0.5);
-  background: rgba(16, 28, 50, 0.78);
 }
 
 .about-discover-link {
@@ -1952,7 +1967,7 @@ section {
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  :root {
     scroll-behavior: auto;
   }
 
@@ -1987,25 +2002,10 @@ section {
   color: var(--kcc-midnight);
 }
 
-/* Unified soft gold hover treatment for interactive cards. */
-.value-card:hover,
-.program-card:hover,
-.news-grid article:hover,
-.campus-photo:hover {
-  transform: translateY(-5px);
-  border-color: var(--kcc-border-strong);
-  box-shadow: var(--kcc-shadow-hover);
-}
-
 .about-visual-frame img,
 .campus-photo img,
 .news-story-image img {
-  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.about-visual-frame:hover img,
-.campus-photo:hover img,
-.news-story:hover .news-story-image img {
-  transform: scale(1.025);
+  transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .news-read-link i,
@@ -2017,6 +2017,43 @@ section {
 .news-read-link:hover i,
 .programs-contact-link:hover i {
   transform: translateX(4px);
+}
+
+@media (hover: hover) {
+  .value-card:hover,
+  .program-card:hover,
+  .news-grid article:hover,
+  .campus-photo:hover,
+  .value-card:focus-within,
+  .program-card:focus-within,
+  .news-grid article:focus-within,
+  .campus-photo:focus-within {
+    border-color: var(--kcc-border-strong);
+    box-shadow: var(--kcc-shadow-hover);
+  }
+
+  .value-card:hover,
+  .program-card:hover,
+  .news-grid article:hover,
+  .campus-photo:hover {
+    transform: translateY(-3px);
+  }
+
+  .about-points > li:hover {
+    transform: translateY(-2px);
+    border-color: rgba(228, 196, 94, 0.5);
+    background: rgba(16, 28, 50, 0.78);
+  }
+
+  .kcc-hero-artwork:hover {
+    transform: translateY(-2px);
+  }
+
+  .about-visual-frame:hover img,
+  .campus-photo:hover img,
+  .news-story:hover .news-story-image img {
+    transform: scale(1.02);
+  }
 }
 
 /* Keyboard users receive the same clear gold focus language. */
@@ -2037,12 +2074,60 @@ button:focus-visible {
   .program-card,
   .news-grid article,
   .campus-photo,
+  .kcc-hero-artwork,
   .about-visual-frame img,
   .campus-photo img,
   .news-story-image img,
-  .about-point,
-  .hero-actions .btn {
+  .about-points > li,
+  .hero-actions .btn,
+  .btn,
+  .btn-get-started,
+  .btn-getstarted,
+  .kcc-button,
+  .header,
+  .header .logo img,
+  .header .navmenu > ul > li > a,
+  .header .navmenu > ul > li > a::after,
+  .mobile-nav-toggle,
+  .about-discover-link > span,
+  .news-read-link i,
+  .programs-contact-link i,
+  .program-card-bottom > a,
+  .scroll-top,
+  #contact .email-form button[type="submit"] {
     transition: none !important;
+  }
+
+  .value-card:hover,
+  .program-card:hover,
+  .news-grid article:hover,
+  .campus-photo:hover,
+  .about-points > li:hover,
+  .kcc-hero-artwork:hover,
+  .about-visual-frame:hover img,
+  .campus-photo:hover img,
+  .news-story:hover .news-story-image img,
+  .about-discover-link:hover > span,
+  .news-read-link:hover i,
+  .programs-contact-link:hover i,
+  .program-card-bottom > a:hover,
+  .btn-gold:hover,
+  .btn-get-started:hover,
+  .kcc-button:hover,
+  .btn-outline-light:hover,
+  .header .btn-getstarted:hover,
+  .scroll-top:hover,
+  #contact .email-form button[type="submit"]:hover,
+  .btn:active,
+  .btn-get-started:active,
+  .btn-getstarted:active,
+  .kcc-button:active,
+  #contact .email-form button[type="submit"]:active {
+    transform: none !important;
+  }
+
+  .campus-photo-link:hover .campus-view-link {
+    gap: 9px;
   }
 }
 

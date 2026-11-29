@@ -102,7 +102,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
 }
 
 body {
@@ -142,6 +141,10 @@ section {
 
 .index-page main > .section {
   padding-block: var(--kcc-section-space-y);
+}
+
+.index-page main > section {
+  scroll-margin-top: 5.5rem;
 }
 
 .section-title h2 {
@@ -217,8 +220,7 @@ section {
 .btn:active,
 .btn-get-started:active,
 .btn-getstarted:active,
-.kcc-button:active,
-#contact .email-form button[type="submit"]:active {
+.kcc-button:active {
   transform: translateY(0) scale(0.98);
   box-shadow: none;
 }
@@ -226,9 +228,7 @@ section {
 .value-card,
 .program-card,
 .campus-photo,
-.news-grid article,
-#contact .info-item,
-#contact .php-email-form {
+.news-grid article {
   border-radius: var(--kcc-radius-card);
   box-shadow: var(--kcc-shadow-card);
   transition: var(--kcc-transition-card);
@@ -240,31 +240,6 @@ section {
     background-color 320ms ease;
 }
 
-#contact .email-form button[type="submit"] {
-  min-height: 48px;
-  padding: 12px 20px;
-  border: 1px solid var(--kcc-gold);
-  border-radius: var(--kcc-radius-control);
-  background: var(--kcc-gold);
-  color: var(--kcc-midnight);
-  font-family: var(--kcc-font-body);
-  font-weight: 700;
-  transition:
-    transform var(--kcc-transition-control),
-    background-color var(--kcc-transition-control),
-    box-shadow var(--kcc-transition-control);
-}
-
-#contact .email-form button[type="submit"]:hover {
-  transform: translateY(-2px);
-  background: var(--kcc-gold-light);
-  box-shadow: var(--kcc-shadow-gold);
-}
-
-#contact .email-form button[type="submit"]:focus-visible {
-  outline: 2px solid var(--kcc-gold-light);
-  outline-offset: 3px;
-}
 /* =========================================================
    HEADER AND NAVIGATION
 ========================================================= */
@@ -616,10 +591,6 @@ section {
   margin-top: 32px;
 }
 
-  width: auto;
-  max-width: none;
-}
-
 .kcc-hero-artwork {
   position: relative;
   z-index: 1;
@@ -876,8 +847,7 @@ section {
    WHY CHOOSE KCC / VALUE CARDS
 ========================================================= */
 
-#why-kcc,
-#why-us {
+#why-kcc {
   background: var(--kcc-section-base);
 }
 
@@ -888,10 +858,17 @@ section {
   border: 1px solid var(--kcc-border-soft);
 }
 
-.value-card .icon {
-  color: var(--kcc-gold);
-  font-size: 35px;
+.value-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
   margin-bottom: 18px;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: var(--kcc-radius-control);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--kcc-gold);
+  font-size: 1.35rem;
 }
 
 .value-card h3 {
@@ -905,11 +882,6 @@ section {
 /* =========================================================
    ACADEMIC PROGRAMS
 ========================================================= */
-
-#programs,
-#courses {
-  background: var(--kcc-navy);
-}
 
 #programs {
   position: relative;
@@ -1254,23 +1226,6 @@ section {
   pointer-events: none;
 }
 
-.campus-photo-link {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.campus-photo-link:hover {
-  color: inherit;
-}
-
-.campus-photo-link:focus-visible {
-  outline: 2px solid var(--kcc-gold-light);
-  outline-offset: -4px;
-}
 .campus-photo-content {
   position: absolute;
   z-index: 2;
@@ -1300,22 +1255,6 @@ section {
   font-weight: 800;
   pointer-events: none;
 }
-.campus-view-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 12px;
-  color: var(--kcc-gold-light);
-  font-size: 10px;
-  font-weight: 700;
-  opacity: 0.85;
-  transition: gap 300ms ease, opacity 300ms ease;
-}
-
-.campus-photo-link:hover .campus-view-link {
-  gap: 15px;
-  opacity: 1;
-}
 /* =========================================================
    NEWS AND ANNOUNCEMENTS
 ========================================================= */
@@ -1338,33 +1277,6 @@ section {
   border: 1px solid var(--kcc-border-soft);
 }
 
-.news-grid article img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.news-grid article .news-content,
-.news-grid article .details {
-  padding: 22px;
-}
-
-.news-grid article h3,
-.news-grid article h4 {
-  color: var(--kcc-cream);
-}
-
-.news-grid article p {
-  color: var(--kcc-muted);
-}
-
-.news-grid article a {
-  color: var(--kcc-gold);
-  font-weight: 700;
-}
-
-
 .news-story {
   position: relative;
   display: flex;
@@ -1382,6 +1294,7 @@ section {
 }
 
 .news-story-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1556,22 +1469,16 @@ section {
    INQUIRY BANNER
 ========================================================= */
 
-#inquiry,
-.inquiry-section,
 .inquiry-band {
   background: var(--kcc-section-band);
   border-top: 1px solid var(--kcc-border);
   border-bottom: 1px solid var(--kcc-border);
   padding-block: var(--kcc-band-space-y);
 }
-#inquiry h2,
-.inquiry-section h2,
 .inquiry-band h2 {
   color: var(--kcc-cream);
 }
 
-#inquiry p,
-.inquiry-section p,
 .inquiry-band p {
   color: var(--kcc-muted);
 }
@@ -1582,12 +1489,6 @@ section {
 
 #contact {
   background: var(--kcc-section-base);
-}
-
-#contact .info-item,
-#contact .php-email-form {
-  background: var(--kcc-card);
-  border: 1px solid var(--kcc-border-soft);
 }
 
 .contact-card {
@@ -1627,36 +1528,6 @@ section {
   background: var(--kcc-gold-wash);
   color: var(--kcc-gold-light);
   font-size: 1.3rem;
-}
-
-#contact .info-item h3 {
-  color: var(--kcc-gold);
-}
-
-#contact .info-item p {
-  color: var(--kcc-muted);
-}
-#contact .info-item i {
-  color: var(--kcc-gold);
-}
-
-#contact input,
-#contact textarea {
-  border-radius: var(--kcc-radius-control);
-  background: rgba(8, 24, 39, 0.8);
-  color: var(--kcc-cream);
-  border: 1px solid var(--kcc-border);
-}
-
-#contact input:focus,
-#contact textarea:focus {
-  border-color: var(--kcc-gold);
-  box-shadow: 0 0 0 3px var(--kcc-gold-wash);
-}
-
-#contact input::placeholder,
-#contact textarea::placeholder {
-  color: var(--kcc-muted);
 }
 
 /* =========================================================
@@ -1962,41 +1833,15 @@ section {
   }
 }
 /* =========================================================
-   ACCESSIBILITY
-   No custom intro animations.
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-
-/* =========================================================
    SHARED INTERACTIONS AND FINISHING DETAILS
 ========================================================= */
 
-.email-form .error-message,
-.email-form .sent-message {
-  color: var(--kcc-cream);
-}
-
-#contact .php-email-form,
-#contact .info-item,
 .value-card,
 .program-card,
 .news-grid article {
   color: var(--kcc-text);
 }
+
 ::selection {
   background: var(--kcc-gold);
   color: var(--kcc-midnight);
@@ -2070,6 +1915,18 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
   .value-card,
   .program-card,
   .news-grid article,
@@ -2093,8 +1950,7 @@ button:focus-visible {
   .news-read-link i,
   .programs-contact-link i,
   .program-card-bottom > a,
-  .scroll-top,
-  #contact .email-form button[type="submit"] {
+  .scroll-top {
     transition: none !important;
   }
 
@@ -2117,17 +1973,11 @@ button:focus-visible {
   .btn-outline-light:hover,
   .header .btn-getstarted:hover,
   .scroll-top:hover,
-  #contact .email-form button[type="submit"]:hover,
   .btn:active,
   .btn-get-started:active,
   .btn-getstarted:active,
-  .kcc-button:active,
-  #contact .email-form button[type="submit"]:active {
+  .kcc-button:active {
     transform: none !important;
-  }
-
-  .campus-photo-link:hover .campus-view-link {
-    gap: 9px;
   }
 }
 

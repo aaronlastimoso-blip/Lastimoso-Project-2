@@ -52,6 +52,65 @@
     });
   });
 
+  // Keep the navigation highlight aligned with the visible page section.
+  const navLinks = Array.from(
+    document.querySelectorAll('#navmenu a[href^="#"]')
+  );
+  const navSections = navLinks
+    .map(function (link) {
+      return document.getElementById(link.hash.slice(1));
+    })
+    .filter(Boolean);
+
+  function setCurrentNavigationLink(section) {
+    navLinks.forEach(function (link) {
+      const isCurrent = link.hash === `#${section.id}`;
+      link.classList.toggle("active", isCurrent);
+
+      if (isCurrent) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      const section = document.getElementById(link.hash.slice(1));
+
+      if (section) {
+        setCurrentNavigationLink(section);
+      }
+    });
+  });
+
+  if ("IntersectionObserver" in window && navSections.length) {
+    const sectionObserver = new IntersectionObserver(
+      function () {
+        const marker = window.innerHeight * 0.3;
+        let currentSection = null;
+
+        navSections.forEach(function (section) {
+          const bounds = section.getBoundingClientRect();
+
+          if (bounds.top <= marker && bounds.bottom > marker) {
+            currentSection = section;
+          }
+        });
+
+        if (!currentSection) return;
+
+        setCurrentNavigationLink(currentSection);
+      },
+      { rootMargin: "-80px 0px -80px 0px" }
+    );
+
+    navSections.forEach(function (section) {
+      sectionObserver.observe(section);
+    });
+  }
+
   // Mobile dropdowns
   document.querySelectorAll(".navmenu .toggle-dropdown").forEach(function (item) {
     item.addEventListener("click", function (event) {
@@ -94,7 +153,9 @@
 
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth"
       });
     });
   }

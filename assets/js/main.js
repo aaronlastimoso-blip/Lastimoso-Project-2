@@ -33,9 +33,10 @@
   function toggleMobileNav() {
     if (!mobileNavToggleBtn) return;
 
-    document.body.classList.toggle("mobile-nav-active");
+    const isActive = document.body.classList.toggle("mobile-nav-active");
     mobileNavToggleBtn.classList.toggle("bi-list");
     mobileNavToggleBtn.classList.toggle("bi-x");
+    mobileNavToggleBtn.setAttribute("aria-expanded", String(isActive));
   }
 
   if (mobileNavToggleBtn) {

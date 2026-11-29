@@ -67,6 +67,8 @@
           class="mobile-nav-toggle d-xl-none bi bi-list"
           type="button"
           aria-label="Toggle navigation"
+          aria-controls="navmenu"
+          aria-expanded="false"
         ></button>
 
       </nav>
@@ -85,9 +87,11 @@
     <!-- =========================
          HERO SECTION
     ========================== -->
-    <section id="hero" class="hero kcc-hero dark-background">
+    <section id="hero" class="hero kcc-hero dark-background" aria-labelledby="hero-heading">
 
       <div class="container kcc-hero-inner">
+
+        <h1 id="hero-heading" class="visually-hidden">Kabankalan Catholic College, Inc.</h1>
 
         <!-- Custom animation handles the artwork entrance -->
         <div class="kcc-hero-artwork">
@@ -126,7 +130,7 @@
     <!-- =========================
          ABOUT KCC
     ========================== -->
-    <section id="about" class="section about-section">
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
 
       <div class="container">
 
@@ -192,7 +196,7 @@
                 Discover our identity
               </span>
 
-              <h2 class="section-heading about-main-heading">
+              <h2 id="about-heading" class="section-heading about-main-heading">
                 More than education.
                 <span>A community with purpose.</span>
               </h2>
@@ -210,9 +214,9 @@
 
               <div class="about-divider"></div>
 
-              <div class="about-points">
+              <ul class="about-points">
 
-                <div class="about-point">
+                <li class="about-point">
                   <span class="about-point-icon">
                     <i class="bi bi-book"></i>
                   </span>
@@ -221,9 +225,9 @@
                     <h3>Knowledge</h3>
                     <p>A foundation for learning and discovery.</p>
                   </div>
-                </div>
+                </li>
 
-                <div class="about-point">
+                <li class="about-point">
                   <span class="about-point-icon">
                     <i class="bi bi-heart"></i>
                   </span>
@@ -232,9 +236,9 @@
                     <h3>Character</h3>
                     <p>Personal growth guided by meaningful values.</p>
                   </div>
-                </div>
+                </li>
 
-                <div class="about-point">
+                <li class="about-point">
                   <span class="about-point-icon">
                     <i class="bi bi-people"></i>
                   </span>
@@ -243,9 +247,9 @@
                     <h3>Community</h3>
                     <p>Learning and growing alongside others.</p>
                   </div>
-                </div>
+                </li>
 
-              </div>
+              </ul>
 
               <a class="about-discover-link" href="#why-kcc">
                 Explore the KCC experience
@@ -266,15 +270,15 @@
     <!-- =========================
          WHY CHOOSE KCC
     ========================== -->
-    <section id="why-kcc" class="section why-section">
+    <section id="why-kcc" class="section why-section" aria-labelledby="why-kcc-heading">
 
       <div class="container">
 
-        <div class="section-intro text-center" data-aos="fade-up">
+        <header class="section-intro text-center" data-aos="fade-up">
 
           <span class="section-kicker">The KCC experience</span>
 
-          <h2 class="section-heading">
+          <h2 id="why-kcc-heading" class="section-heading">
             A foundation for
             <span>what comes next</span>
           </h2>
@@ -284,7 +288,7 @@
             of a meaningful college experience.
           </p>
 
-        </div>
+        </header>
 
         <div class="row g-4">
 
@@ -385,16 +389,16 @@
     <!-- =========================
          ACADEMIC PROGRAMS
     ========================== -->
-    <section id="programs" class="section programs-section">
+    <section id="programs" class="section programs-section" aria-labelledby="programs-heading">
 
       <div class="container">
 
-        <div class="programs-heading" data-aos="fade-up">
+        <header class="programs-heading" data-aos="fade-up">
 
           <div>
             <span class="section-kicker">Academic pathways</span>
 
-            <h2 class="section-heading">
+            <h2 id="programs-heading" class="section-heading">
               Discover your
               <span>path forward.</span>
             </h2>
@@ -405,7 +409,7 @@
             Catholic College and learn more about their activities.
           </p>
 
-        </div>
+        </header>
 
         <div class="program-showcase">
 
@@ -559,16 +563,16 @@
     <!-- =========================
          CAMPUS LIFE
     ========================== -->
-    <section id="campus-life" class="section campus-section">
+    <section id="campus-life" class="section campus-section" aria-labelledby="campus-heading">
 
       <div class="container">
 
-        <div class="campus-heading" data-aos="fade-up">
+        <header class="campus-heading" data-aos="fade-up">
 
           <div>
             <span class="section-kicker">Life at KCC</span>
 
-            <h2 class="section-heading">
+            <h2 id="campus-heading" class="section-heading">
               Beyond the classroom.
               <span>Into a world of possibilities.</span>
             </h2>
@@ -579,7 +583,7 @@
             that make every learning journey meaningful.
           </p>
 
-        </div>
+        </header>
 
         <div class="campus-gallery">
 
@@ -595,9 +599,9 @@
               loading="lazy"
             >
 
-            <div class="campus-photo-overlay"></div>
+            <div class="campus-photo-overlay" aria-hidden="true"></div>
 
-            <div class="campus-photo-content">
+            <figcaption class="campus-photo-content">
 
               <span class="campus-photo-category">
                 <i class="bi bi-book"></i>
@@ -610,7 +614,7 @@
                 Illustrative template photography
               </span>
 
-            </div>
+            </figcaption>
 
             <span class="campus-photo-number">01</span>
 
@@ -630,9 +634,9 @@
               loading="lazy"
             >
 
-            <div class="campus-photo-overlay"></div>
+            <div class="campus-photo-overlay" aria-hidden="true"></div>
 
-            <div class="campus-photo-content">
+            <figcaption class="campus-photo-content">
 
               <span class="campus-photo-category">
                 <i class="bi bi-lightbulb"></i>
@@ -645,7 +649,7 @@
                 Illustrative template photography
               </span>
 
-            </div>
+            </figcaption>
 
             <span class="campus-photo-number">02</span>
 
@@ -665,9 +669,9 @@
               loading="lazy"
             >
 
-            <div class="campus-photo-overlay"></div>
+            <div class="campus-photo-overlay" aria-hidden="true"></div>
 
-            <div class="campus-photo-content">
+            <figcaption class="campus-photo-content">
 
               <span class="campus-photo-category">
                 <i class="bi bi-graph-up-arrow"></i>
@@ -680,7 +684,7 @@
                 Illustrative template photography
               </span>
 
-            </div>
+            </figcaption>
 
             <span class="campus-photo-number">03</span>
 
@@ -714,16 +718,16 @@
     <!-- =========================
          KCC NEWS & ANNOUNCEMENTS
     ========================== -->
-    <section id="news" class="section news-section">
+    <section id="news" class="section news-section" aria-labelledby="news-heading">
 
       <div class="container">
 
-        <div class="news-heading" data-aos="fade-up">
+        <header class="news-heading" data-aos="fade-up">
 
           <div>
             <span class="section-kicker">The latest from KCC</span>
 
-            <h2 class="section-heading">
+            <h2 id="news-heading" class="section-heading">
               Stories worth
               <span>sharing.</span>
             </h2>
@@ -734,7 +738,7 @@
             from the Kabankalan Catholic College community.
           </p>
 
-        </div>
+        </header>
 
 
         <div class="news-grid">
@@ -755,12 +759,10 @@
 
             </div>
 
-            <div class="news-story-overlay"></div>
-
-            <span class="news-date">
+            <time class="news-date" datetime="2026-11-01">
               <strong>01</strong>
               <small>NOV 2026</small>
-            </span>
+            </time>
 
             <div class="news-story-content">
 
@@ -813,12 +815,10 @@
 
             </div>
 
-            <div class="news-story-overlay"></div>
-
-            <span class="news-date">
+            <time class="news-date" datetime="2026-10-26">
               <strong>26</strong>
               <small>OCT 2026</small>
-            </span>
+            </time>
 
             <div class="news-story-content">
 
@@ -871,12 +871,10 @@
 
             </div>
 
-            <div class="news-story-overlay"></div>
-
-            <span class="news-date">
+            <time class="news-date" datetime="2026-09-21">
               <strong>21–22</strong>
               <small>SEP 2026</small>
-            </span>
+            </time>
 
             <div class="news-story-content">
 
@@ -936,7 +934,7 @@
     <!-- =========================
          INQUIRY BANNER
     ========================== -->
-    <section class="inquiry-band">
+    <section class="inquiry-band" aria-labelledby="inquiry-heading">
 
       <div
         class="container d-lg-flex align-items-center justify-content-between"
@@ -948,7 +946,7 @@
             Your next chapter starts here
           </span>
 
-          <h2>Get to know KCC.</h2>
+          <h2 id="inquiry-heading">Get to know KCC.</h2>
 
           <p>
             Explore the college and find out where your
@@ -969,7 +967,7 @@
     <!-- =========================
          CONTACT
     ========================== -->
-    <section id="contact" class="section contact-section">
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
 
       <div class="container">
 
@@ -982,7 +980,7 @@
           <div>
             <span class="section-kicker">Contact KCC</span>
 
-            <h2>We’d be glad to hear from you.</h2>
+            <h2 id="contact-heading">We’d be glad to hear from you.</h2>
 
             <p>
               Verified contact details are not yet listed on this page.
@@ -1038,9 +1036,9 @@
         </div>
 
 
-        <div class="col-lg-3 col-md-6 footer-links">
+        <nav class="col-lg-3 col-md-6 footer-links" aria-label="Explore KCC">
 
-          <h4>Explore</h4>
+          <h2 class="footer-heading">Explore</h2>
 
           <ul>
             <li><a href="#about">About KCC</a></li>
@@ -1049,12 +1047,12 @@
             <li><a href="#news">News &amp; announcements</a></li>
           </ul>
 
-        </div>
+        </nav>
 
 
-        <div class="col-lg-4 col-md-6 footer-links">
+        <nav class="col-lg-4 col-md-6 footer-links" aria-label="Connect with KCC">
 
-          <h4>Connect</h4>
+          <h2 class="footer-heading">Connect</h2>
 
           <ul>
             <li><a href="#contact">Inquiries</a></li>
@@ -1071,38 +1069,37 @@
             here when verified.
           </p>
 
-        </div>
+        </nav>
 
       </div>
 
     </div>
 
 
-    
-<div class="container copyright text-center">
+    <div class="container copyright text-center">
 
-  <p>
-    ©
-    <span id="copyright-year">2026</span>
-    <strong class="px-1">
-      Kabankalan Catholic College, Inc.
-    </strong>
-    All rights reserved.
-  </p>
+      <p>
+        ©
+        <span id="copyright-year">2026</span>
+        <strong class="px-1">
+          Kabankalan Catholic College, Inc.
+        </strong>
+        All rights reserved.
+      </p>
 
-  <p class="developer-credit">
-    Developed by
-    <a
-      href="https://bruhd1550-del.github.io/Project/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit the developer's portfolio"
-    >
-      Developer <i class="bi bi-arrow-up-right"></i>
-    </a>
-  </p>
+      <p class="developer-credit">
+        Developed by
+        <a
+          href="https://bruhd1550-del.github.io/Project/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit the developer's portfolio"
+        >
+          Developer <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </p>
 
-</div>
+    </div>
 
   </footer>
 

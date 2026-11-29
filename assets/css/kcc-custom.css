@@ -285,9 +285,11 @@ section {
   display: grid;
   gap: 20px;
   margin-top: 25px;
+  padding: 0;
+  list-style: none;
 }
 
-.about-points > div {
+.about-points > li {
   padding: 18px;
   background: rgba(8, 24, 39, 0.55);
   border: 1px solid var(--kcc-border);
@@ -641,10 +643,6 @@ section {
   object-fit: cover;
 }
 
-.news-story-overlay {
-  display: none;
-}
-
 .news-story-content {
   display: flex;
   flex: 1;
@@ -828,7 +826,8 @@ section {
   object-fit: contain;
 }
 .footer h3,
-.footer h4 {
+.footer h4,
+.footer h2.footer-heading {
   color: var(--kcc-gold);
 }
 
